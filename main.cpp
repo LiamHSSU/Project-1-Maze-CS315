@@ -175,8 +175,10 @@ private:
     }
 
     void reconstructPath() {
-        for (int at = end; at != -1; at = parent[at]) {
+        int at = end;
+        while (at != -1) {
             onPath[at] = true;
+            at = parent[at];
         }
     }
 };
